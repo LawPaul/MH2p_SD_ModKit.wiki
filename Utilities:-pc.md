@@ -1,1 +1,1 @@
-"persistence client"
+"persistence client" used for reading or writing to 5F. Note that 5F cannot be written to during an update.

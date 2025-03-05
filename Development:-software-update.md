@@ -2,7 +2,7 @@ Software updates can be installed from flash drives or SD cards. The ModKit is a
 
 # Normal
 
-Run manually from REM.
+Manually run from REM.
 
 Files:
 - `Meta/main.mnf`

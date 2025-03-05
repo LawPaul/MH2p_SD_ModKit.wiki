@@ -1,8 +1,9 @@
-# Prerequisites:
+# Prerequisites
 - PL2303TA cable [driver (sometimes auto installs)](https://prolificusa.com/product/pl2303gc-usb-full-uart-bridge-controller-gpio/)
 - laptop
 - [PuTTY](https://www.putty.org/)
-# Process:
+
+# Process
 1. Connect wires from PL2303TA cable to MH2p. In picture, GND: black, RX: green, TX: white. Confirm the colors for your specific cable, some switch green and white. GND needs to be attached to the metal housing with tape or friction. RX and TX need to be pushed as far as they go into the connector. Tape can be used to hold them in place.
 
 ![GND, RX, TX wires attached to MH2p](https://github.com/user-attachments/assets/e11bef59-4995-400c-b43f-2ffd104a9155)

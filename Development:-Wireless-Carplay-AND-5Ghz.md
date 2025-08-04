@@ -1,3 +1,5 @@
+The below explores logic that checks whether 5GHz subsystem can be enabled and subsequently Wireless Carplay capability.
+
 # System-wide 5GHz WLAN availability 
 
 (Java layer + connectionmanager.c)

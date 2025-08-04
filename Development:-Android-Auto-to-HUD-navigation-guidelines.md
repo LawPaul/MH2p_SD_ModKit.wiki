@@ -85,8 +85,8 @@ Converting Android Auto events to HUD-compatible data
 
 Creating DSI Listener → Implement DSIAndroidAuto2ListenerSafe
 
-Registering for Notifications → Use setNotification() with navigation attributes
-Process Events → Handle updateNavigationNextTurnEvent() and updateNavigationNextTurnDistance()
-Convert Data → Map Android Auto events to HUD icon IDs and data
-Send to HUD → Use DSIDDP20C interface (setManeuver(), setDistanceBar(), setText())
-Should provide real-time navigation guidance from Google Maps/Android Auto displayed on the HUD windshield.
+    Registering for Notifications → Use setNotification() with navigation attributes
+    Process Events → Handle updateNavigationNextTurnEvent() and updateNavigationNextTurnDistance()
+    Convert Data → Map Android Auto events to HUD icon IDs and data
+    Send to HUD → Use DSIDDP20C interface (setManeuver(), setDistanceBar(), setText())
+    Should provide real-time navigation guidance from Google Maps/Android Auto displayed on the HUD windshield.

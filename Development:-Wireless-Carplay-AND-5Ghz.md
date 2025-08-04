@@ -4,12 +4,12 @@
 
 Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). I am also assuming it checks the WLAN/WiFi adaptations.
   
-boolean defaultValue = false;
-    if (this.adaptationData == null) {
-        return this.readBooleanFromProperty("isWLAN5GHzAvailable", false);
+    boolean defaultValue = false;
+        if (this.adaptationData == null) {
+            return this.readBooleanFromProperty("isWLAN5GHzAvailable", false);
+        }
+        return this.getBoolean(67, 5, false);
     }
-    return this.getBoolean(67, 5, false);
-}
 
 # Getting GPS location/current country code
 
@@ -18,13 +18,13 @@ The navigation database (navdb) processes the coordinates and returns location d
 country (full country name)
 countryAbbreviation (ISO country code like "DE", "US")
 
-Public class TryMatchLocationData {
-    public int latitude;           // GPS latitude
-    public int longitude;          // GPS longitude
-    public String country;         // Full country name (e.g., "United Kingdom")
-    public String countryAbbreviation; // Country code (e.g., "GB")
-    // ... other address fields
-}
+    Public class TryMatchLocationData {
+        public int latitude;           // GPS latitude
+        public int longitude;          // GPS longitude
+        public String country;         // Full country name (e.g., "United Kingdom")
+        public String countryAbbreviation; // Country code (e.g., "GB")
+        // ... other address fields
+    }
 
 so there is an option to intercept it or implement some sort of fakeTryMatchLocation in case navdb fails. 
 
@@ -73,19 +73,19 @@ Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isApp
 
 * Persistence.sqlite in partition ID: 6, Key: 2
 
-{
-  "LatMCC": "234",
-  "Role": 4,
-  "Version": 4,
-  "WLANAP": { "Active": true, "AuthenticationModel": 1, "Channel": 6, "CryptoModel": 7, ... },
-  "WLANAP5": { "Active": true, "Encryption": ... }
-}
+    {
+      "LatMCC": "234",
+      "Role": 4,
+      "Version": 4,
+      "WLANAP": { "Active": true, "AuthenticationModel": 1, "Channel": 6, "CryptoModel": 7, ... },
+      "WLANAP5": { "Active": true, "Encryption": ... }
+    }
 
 * Crahslog/java
-WLAN = 0
-NAV_SATELLITE_MAP = 0
-isWlanModuleActive false
-isWlanModule: false
-WiFiHotspot: false
-isWLANClient: false
-isWLAN5GhzAvailable: false
+    WLAN = 0
+    NAV_SATELLITE_MAP = 0
+    isWlanModuleActive false
+    isWlanModule: false
+    WiFiHotspot: false
+    isWLANClient: false
+    isWLAN5GhzAvailable: false

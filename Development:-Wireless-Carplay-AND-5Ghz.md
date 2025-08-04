@@ -19,8 +19,8 @@ I am also assuming it checks the WLAN/WiFi adaptations.
 
 GPS coordinates (in WGS84 ticks) are passed to TryMatchLocationData in DSI Location Utils interface
 The navigation database (navdb) processes the coordinates and returns location data including:
-    country (full country name)
-    countryAbbreviation (ISO country code like "DE", "US")
+* country (full country name) *
+* countryAbbreviation (ISO country code like "DE", "US") *
 
     
     Public class TryMatchLocationData {

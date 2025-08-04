@@ -5,8 +5,7 @@ Navigation data flows through the DSI system using a listener pattern
 # DSI Service Registration
 Registering listener with the Android Auto DSI service
 
-# Alternative Registration Using AndroidAuto2ListenerDistributor
-Adding bridge to the existing distributor
+Alternative Registration Using AndroidAuto2ListenerDistributor, adding bridge to the existing distributor
 
 # Navigation Attributes Available
 From DSIAndroidAuto2 interface, we canaccess:

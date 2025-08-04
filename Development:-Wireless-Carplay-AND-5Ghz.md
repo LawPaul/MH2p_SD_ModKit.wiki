@@ -84,7 +84,9 @@ Checking 5F adaptation data
 
 # logs and persistence.sqlite
 
-* Persistence.sqlite in partition ID: 6, Key: 2 (example)
+* Persistence.sqlite in partition ID: 6, Key: 2 
+
+(example)
 
         {
           "LatMCC": "234",
@@ -94,7 +96,9 @@ Checking 5F adaptation data
           "WLANAP5": { "Active": true, "Encryption": ... }
         }
 
-* Crahslog/java (exaple)
+* Crahslog/java 
+
+(exaple)
     
         WLAN = 0
         NAV_SATELLITE_MAP = 0

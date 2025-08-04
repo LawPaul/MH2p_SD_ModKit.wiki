@@ -66,8 +66,11 @@ Handling actual WLAN configuration and persistence storage
 # CarPlay specific 5GHz adaptation 
 
 Wireless CP (Java layer + smartphone_integration.c)
-JSON Configuration (enable5GHzCountryAdaption=true), although I can't confirm it as I can't see json parsing in smartphone_integration.c...
-Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isAppleDIOWireless() = true (Adaptation bit 73,3) 
+    JSON Configuration (enable5GHzCountryAdaption=true), 
+although I can't confirm it as I can't see json parsing in smartphone_integration.c...
+
+    Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0)
+    isAppleDIOWireless() = true (Adaptation bit 73,3) 
 
 # logs and persistence.sqlite
 

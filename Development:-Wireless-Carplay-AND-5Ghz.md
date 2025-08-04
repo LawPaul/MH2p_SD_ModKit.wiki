@@ -90,7 +90,7 @@ Checking 5F adaptation data
         }
 
 * Crahslog/java
-
+    
     WLAN = 0
     NAV_SATELLITE_MAP = 0
     isWlanModuleActive false
@@ -98,4 +98,5 @@ Checking 5F adaptation data
     WiFiHotspot: false
     isWLANClient: false
     isWLAN5GhzAvailable: false
+    
 

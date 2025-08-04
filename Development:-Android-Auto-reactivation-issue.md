@@ -1,3 +1,5 @@
+# Implementation
+
 The specific implementation of how the MH2p negotiates Android Auto is split across several components:
 
 1. Java code in lsd.jar invokes methods such as connectDevice(), updateDiscoveredDevices() and readyForActivation()  (a lot of it located in de/audi/app/terminalmode).
@@ -12,6 +14,7 @@ The specific implementation of how the MH2p negotiates Android Auto is split acr
 
 6. The state of connected devices and their connection status is stored using the persistence framework, which relies on an SQLite database.
 
+# Device becoming invalid 
 One hypothesis is that MH2p only reactivates a device (whether new or previously connected) if the last connected device becomes invalid (i.e. non-active) rather then detached. This behavior is likely the root cause of the reactivation issue.
 
     public void readyForActivation(TMDevice deviceToBeActivated) {
@@ -28,6 +31,7 @@ One hypothesis is that MH2p only reactivates a device (whether new or previously
     
             }
 
+# Firmware investigation
 The possible issue could be that the system is checking previous device validity instead of physical connection state. Even if iPhone is disconnected the device ID is not INVALID. If I got this code right (and it is the code that actually does what I think it's doing) it should check for device NOT_ATTACHED instead.
 
 Root Cause hypothesis:

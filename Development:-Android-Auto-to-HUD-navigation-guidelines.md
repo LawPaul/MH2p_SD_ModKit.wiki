@@ -1,3 +1,4 @@
+The below explores possiblity of translating AdroidAuto navigation guidlines so that these can be displayed on the HUD. 
 
 # DSI (Distributed Service Interface) Registration Pattern
 Navigation data flows through the DSI system using a listener pattern
@@ -5,11 +6,13 @@ Navigation data flows through the DSI system using a listener pattern
 # DSI Service Registration
 Registering listener with the Android Auto DSI service
 
-Alternative Registration Using AndroidAuto2ListenerDistributor, adding bridge to the existing distributor
+Alternative registration can be done using AndroidAuto2ListenerDistributor, adding bridge to the existing distributor
 
 # Navigation Attributes Available
-From DSIAndroidAuto2 interface, we canaccess:
-Navigation turn events available (Constants.java):
+From DSIAndroidAuto2 interface, we can access:
+    
+
+    Navigation turn events available (Constants.java):
     
     public static final int NAVIGATIONTURNEVENT_UNKNOWN = 0;
     public static final int NAVIGATIONTURNEVENT_DEPART = 1;
@@ -26,7 +29,7 @@ Navigation turn events available (Constants.java):
     public static final int NAVIGATIONTURNEVENT_DESTINATION = 19;
     
 # Data Conversion Implementation
-Converting Android Auto events to HUD-compatible data
+Converting Android Auto events to HUD-compatible data could be done as follows:
 
     private void convertAndSendToHUD(String road, int turnSide, int event, int turnAngle, int turnNumber) {
         try {
@@ -87,9 +90,9 @@ Converting Android Auto events to HUD-compatible data
         }
     }
 
-# Integration pattern
+# Integration logic
 
-Creating DSI Listener → Implement DSIAndroidAuto2ListenerSafe
+Creating DSI Listener → Implementing DSIAndroidAuto2ListenerSafe
 
     Registering for Notifications → Use setNotification() with navigation attributes
     Process Events → Handle updateNavigationNextTurnEvent() and updateNavigationNextTurnDistance()

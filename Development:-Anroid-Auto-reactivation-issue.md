@@ -53,44 +53,8 @@ Revert the conditional deactivation logic back to always ensuring proper state c
 Fix 3:  TMDeviceControl.java - Remove Race Condition-Prone Validation
 Remove the problematic disclaimer validation logic from changeConnectionState method:
 
-TMDeviceControl.java
-Summary of Applied Fixes
-Fix 1: [AutomaticDeviceActivator.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) - Device Activation Logic
-Problem: Over-aggressive activation condition || AutomaticDeviceActivator.this.activeDevice == TMDevice.INVALID bypassed normal validation checks.
-
-Solution: Removed the problematic condition to match P2498's reliable behavior.
-
-Files Fixed:
-
-✅ P2834: [AutomaticDeviceActivator.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
-✅ P2865: [AutomaticDeviceActivator.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
-Fix 2: [DeviceManager.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) - State Cleanup Logic
-Problem: Conditional deactivation logic prevented proper state cleanup during device switching.
-
-Solution: Reverted to always calling [deactivationConfirmed()](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) to ensure reliable state cleanup.
-
-Files Fixed:
-
-✅ P2834: Already fixed (from previous session)
-✅ P2865: [DeviceManager.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
-Fix 3: [TMDeviceControl.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html) - Remove Race Condition
-Problem: Additional disclaimer validation during state transitions created race conditions.
-
-Solution: Removed the problematic validation logic that could interfere with device activation.
-
-Files Fixed:
-
-✅ P2834: Already fixed (from previous session)
-✅ P2865: [TMDeviceControl.java](vscode-file://vscode-app/c:/Users/Jakub.Lamik/AppData/Local/Programs/Microsoft%20VS%20Code/resources/app/out/vs/code/electron-browser/workbench/workbench.html)
-Expected Result
-With these fixes applied, both P2834 and P2865 should now behave like the working P2498 version:
-
 First phone connects → Activates normally
 Second phone connects → Becomes active, first phone properly deactivated
 First phone reconnects → Should now activate successfully instead of failing
-The fixes ensure:
 
-Proper state cleanup during device switching
-Reliable activation logic without race conditions
-Consistent behavior matching the working P2498 version
-These changes essentially revert P2834 and P2865 back to P2498's proven-working logic while retaining any beneficial architectural improvements.
+

@@ -49,17 +49,17 @@ C++ Side (connectionmanager.c), makes 5GHz regulatory decision from xml, calls D
 Managing mcc_countrycode.xml and parsing it to match GPS data with country code, 5GHz availability and channels
 
 `FUN_0003e4b0(auStack_ec,"WLAN Coded");
-local_d4 = 5;
-FUN_0003e4b0(auStack_d0,"WLAN Anpassung");
-local_b8 = 6;
-FUN_0003e4b0(auStack_b4,"WLAN 5GHz Anpassung");
-local_9c = 7;
-FUN_0003e4b0(auStack_98,"VIN received");
-local_80 = 9;
-FUN_0003e4b0(auStack_7c,"Country");
-local_64 = 10;
-FUN_0003e4b0(auStack_60,"Persisted Role");
-local_48 = 0xb;`
+`local_d4 = 5;
+`FUN_0003e4b0(auStack_d0,"WLAN Anpassung");
+`local_b8 = 6;
+`FUN_0003e4b0(auStack_b4,"WLAN 5GHz Anpassung");
+`local_9c = 7;
+`FUN_0003e4b0(auStack_98,"VIN received");
+`local_80 = 9;
+`FUN_0003e4b0(auStack_7c,"Country");
+`local_64 = 10;
+`FUN_0003e4b0(auStack_60,"Persisted Role");
+`local_48 = 0xb;
 
 Handling actual WLAN configuration and persistence storage
 

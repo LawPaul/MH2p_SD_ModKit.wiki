@@ -90,3 +90,4 @@ Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isApp
     WiFiHotspot: false
     isWLANClient: false
     isWLAN5GhzAvailable: false
+

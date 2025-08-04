@@ -1,0 +1,81 @@
+# System-wide 5GHz WLAN availability (Java layer + connectionmanager.c)
+
+Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). I am also assuming it checks the WLAN/WiFi adaptations.
+  
+boolean defaultValue = false;
+    if (this.adaptationData == null) {
+        return this.readBooleanFromProperty("isWLAN5GHzAvailable", false);
+    }
+    return this.getBoolean(67, 5, false);
+}
+
+# Getting GPS location/current country code
+
+GPS coordinates (in WGS84 ticks) are passed to TryMatchLocationData in DSI Location Utils interface
+The navigation database (navdb) processes the coordinates and returns location data including:
+country (full country name)
+countryAbbreviation (ISO country code like "DE", "US")
+
+Public class TryMatchLocationData {
+    public int latitude;           // GPS latitude
+    public int longitude;          // GPS longitude
+    public String country;         // Full country name (e.g., "United Kingdom")
+    public String countryAbbreviation; // Country code (e.g., "GB")
+    // ... other address fields
+}
+
+so there is an option to intercept it or implement some sort of fakeTryMatchLocation in case navdb fails. 
+
+# the information is getting propagated system wide via Navigation CCP Service for various services (also radio, speech, border crossing etc) through registerForCountryChanges(NaviCCPCountryChangedListener)
+
+This service is the central hub for system-wide country code propagation, so perhaps instead of 1) we could choose to propagate fake country for specific services from there (or for all registred services...) 
+
+# DSI layer serializes: boolean (5GHz allowed) + int32 (valid flag), transmits it to Java DSIWLANReplyService
+Then  DSIWLANReplyService uses updateFiveGHzAllowed(boolean, int) and propagates to multiple listeners.
+
+So there is also option to force updateFiveGHzAllowed to be always true. But that feels quite late in the process, and there is risks it will be out of sync with what's registered and propagated in stage 1) and 2) 
+
+# The above is passed via DSI to connectionmanager.c
+
+C++ Side (connectionmanager.c), makes 5GHz regulatory decision from xml, calls DSI interface with boolean + int32 via method ID 70
+Managing mcc_countrycode.xml and parsing it to match GPS data with country code, 5GHz availability and channels
+
+ FUN_0003e4b0(auStack_ec,"WLAN Coded");
+    local_d4 = 5;
+    FUN_0003e4b0(auStack_d0,"WLAN Anpassung");
+    local_b8 = 6;
+    FUN_0003e4b0(auStack_b4,"WLAN 5GHz Anpassung");
+    local_9c = 7;
+    FUN_0003e4b0(auStack_98,"VIN received");
+    local_80 = 9;
+    FUN_0003e4b0(auStack_7c,"Country");
+    local_64 = 10;
+    FUN_0003e4b0(auStack_60,"Persisted Role");
+    local_48 = 0xb;
+
+Handling actual WLAN configuration and persistence storage
+
+# CarPlay specific 5GHz adaptation and wireless CP (Java layer + smartphone_integration.c)
+JSON Configuration (enable5GHzCountryAdaption=true), although I can't confirm it as I can't see json parsing in smartphone_integration.c...
+Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isAppleDIOWireless() = true (Adaptation bit 73,3) 
+
+# logs and persistence.sqlite#
+
+## persistence.sqlite in partition ID: 6, Key: 2
+
+{
+  "LatMCC": "234",
+  "Role": 4,
+  "Version": 4,
+  "WLANAP": { "Active": true, "AuthenticationModel": 1, "Channel": 6, "CryptoModel": 7, ... },
+  "WLANAP5": { "Active": true, "Encryption": ... }
+}
+
+## crahslog/java
+WLAN = 0
+NAV_SATELLITE_MAP = 0
+isWlanModuleActive false
+isWlanModule: false
+WiFiHotspot: false
+isWLANClient: false
+isWLAN5GhzAvailable: false

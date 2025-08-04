@@ -10,6 +10,7 @@ Alternative Registration Using AndroidAuto2ListenerDistributor, adding bridge to
 # Navigation Attributes Available
 From DSIAndroidAuto2 interface, we canaccess:
 Navigation turn events available (Constants.java):
+    
     NAVIGATIONTURNEVENT_DEPART = 1
     NAVIGATIONTURNEVENT_TURN = 4
     NAVIGATIONTURNEVENT_SHARP_TURN = 5
@@ -18,7 +19,7 @@ Navigation turn events available (Constants.java):
     NAVIGATIONTURNEVENT_OFF_RAMP = 8
     NAVIGATIONTURNEVENT_ROUNDABOUT_ENTER = 11
     NAVIGATIONTURNEVENT_DESTINATION = 19
-
+    
 # Data Conversion Implementation
 Converting Android Auto events to HUD-compatible data
 

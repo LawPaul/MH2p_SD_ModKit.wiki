@@ -18,10 +18,6 @@ I am also assuming it checks the WLAN/WiFi adaptations.
 # Getting GPS location/current country code
 
 GPS coordinates (in WGS84 ticks) are passed to TryMatchLocationData in DSI Location Utils interface
-The navigation database (navdb) processes the coordinates and returns location data including:
-* country (full country name) *
-* countryAbbreviation (ISO country code like "DE", "US") *
-
     
     Public class TryMatchLocationData {
         public int latitude;           // GPS latitude
@@ -31,6 +27,9 @@ The navigation database (navdb) processes the coordinates and returns location d
         // ... other address fields
     }
 
+The navigation database (navdb) processes the coordinates and returns location data including:
+* country (full country name)
+* countryAbbreviation (ISO country code like "DE", "US") 
 For those cars where 5GHz should be allowed but Navdb fails to provide countryu code, there is an option to intercept the above or implement some sort of fakeTryMatchLocation.
 
 # Navigation CCP Service

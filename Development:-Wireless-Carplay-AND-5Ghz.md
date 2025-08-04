@@ -71,8 +71,11 @@ Wireless CP (Java layer + smartphone_integration.c)
 although I can't confirm it as I can't see json parsing in smartphone_integration.c...
 
 Checking 5F adaptation data
+
     isAppleDIO() = true (Adaptation bit 51,0)
+    
     isAppleDIOWireless() = true (Adaptation bit 73,3) 
+    
 
 # logs and persistence.sqlite
 

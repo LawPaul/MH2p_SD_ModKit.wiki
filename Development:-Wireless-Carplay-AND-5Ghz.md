@@ -96,12 +96,11 @@ Checking 5F adaptation data
 
 * Crahslog/java (exaple)
     
-    WLAN = 0
-    NAV_SATELLITE_MAP = 0
-    isWlanModuleActive false
-    isWlanModule: false
-    WiFiHotspot: false
-    isWLANClient: false
-    isWLAN5GhzAvailable: false
+        WLAN = 0
+        NAV_SATELLITE_MAP = 0
+        isWlanModuleActive false
+        isWlanModule: false
+        WiFiHotspot: false
+        isWLANClient: false
+        isWLAN5GhzAvailable: false
     
-

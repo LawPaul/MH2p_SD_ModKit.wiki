@@ -73,19 +73,19 @@ Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isApp
 
 * Persistence.sqlite in partition ID: 6, Key: 2
 
-    {
-      "LatMCC": "234",
-      "Role": 4,
-      "Version": 4,
-      "WLANAP": { "Active": true, "AuthenticationModel": 1, "Channel": 6, "CryptoModel": 7, ... },
-      "WLANAP5": { "Active": true, "Encryption": ... }
-    }
+        {
+          "LatMCC": "234",
+          "Role": 4,
+          "Version": 4,
+          "WLANAP": { "Active": true, "AuthenticationModel": 1, "Channel": 6, "CryptoModel": 7, ... },
+          "WLANAP5": { "Active": true, "Encryption": ... }
+        }
 
 * Crahslog/java
-    WLAN = 0
-    NAV_SATELLITE_MAP = 0
-    isWlanModuleActive false
-    isWlanModule: false
-    WiFiHotspot: false
-    isWLANClient: false
-    isWLAN5GhzAvailable: false
+        WLAN = 0
+        NAV_SATELLITE_MAP = 0
+        isWlanModuleActive false
+        isWlanModule: false
+        WiFiHotspot: false
+        isWLANClient: false
+        isWLAN5GhzAvailable: false

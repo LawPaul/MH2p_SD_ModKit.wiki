@@ -33,10 +33,10 @@ The possible issue could be that the system is checking previous device validity
 Root Cause hypothesis:
 The Android Auto USB reconnection can be caused by multiple compound issues introduced in later firmwares:
 
-AutomaticDeviceActivator bug - devices that should be deactivated weren't being deactivated
-DeviceManager conditional logic - incomplete state cleanup during device switching
-TMDeviceControl extra validation - race condition with disclaimer state loading
-Over-aggressive activation condition - bypassed normal validation
+    AutomaticDeviceActivator bug - devices that should be deactivated weren't being deactivated
+    DeviceManager conditional logic - incomplete state cleanup during device switching
+    TMDeviceControl extra validation - race condition with disclaimer state loading
+    Over-aggressive activation condition - bypassed normal validation
 
 
 Based on analysis of several firmwares there are some possible fixes:
@@ -53,8 +53,8 @@ Revert the conditional deactivation logic back to always ensuring proper state c
 Fix 3:  TMDeviceControl.java - Remove Race Condition-Prone Validation
 Remove the problematic disclaimer validation logic from changeConnectionState method:
 
-First phone connects → Activates normally
-Second phone connects → Becomes active, first phone properly deactivated
-First phone reconnects → Should now activate successfully instead of failing
+    First phone connects → Activates normally
+    Second phone connects → Becomes active, first phone properly deactivated
+    First phone reconnects → Should now activate successfully instead of failing
 
 

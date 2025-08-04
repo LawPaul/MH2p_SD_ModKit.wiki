@@ -10,7 +10,7 @@ The specific implementation of how the MH2p negotiates Android Auto is split acr
 
 4. An RPC stub routes these calls to the appropriate C functions in smartphone_integrator.c.
 
-5. The C code then executes core parts of the smartphone_integrator logic.
+5. The C++ code then executes core parts of the smartphone_integrator logic.
 
 6. The state of connected devices and their connection status is stored using the persistence framework, which relies on an SQLite database.
 

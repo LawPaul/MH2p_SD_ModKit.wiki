@@ -1,4 +1,6 @@
-# System-wide 5GHz WLAN availability (Java layer + connectionmanager.c)
+# System-wide 5GHz WLAN availability 
+
+(Java layer + connectionmanager.c)
 
 Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). I am also assuming it checks the WLAN/WiFi adaptations.
   
@@ -26,16 +28,22 @@ Public class TryMatchLocationData {
 
 so there is an option to intercept it or implement some sort of fakeTryMatchLocation in case navdb fails. 
 
-# The information is getting propagated system wide via Navigation CCP Service for various services (also radio, speech, border crossing etc) through registerForCountryChanges(NaviCCPCountryChangedListener)
+# Navigation CCP Service
+
+The information is getting propagated system wide via Navigation CCP Service for various services (also radio, speech, border crossing etc) through registerForCountryChanges(NaviCCPCountryChangedListener)
 
 This service is the central hub for system-wide country code propagation, so perhaps instead of 1) we could choose to propagate fake country for specific services from there (or for all registred services...) 
 
-# DSI layer serializes: boolean (5GHz allowed) + int32 (valid flag), transmits it to Java DSIWLANReplyService
+# DSI layer serialization
+
+boolean (5GHz allowed) + int32 (valid flag), transmits it to Java DSIWLANReplyService
 Then  DSIWLANReplyService uses updateFiveGHzAllowed(boolean, int) and propagates to multiple listeners.
 
 So there is also option to force updateFiveGHzAllowed to be always true. But that feels quite late in the process, and there is risks it will be out of sync with what's registered and propagated in stage 1) and 2) 
 
-# The above is passed via DSI to connectionmanager.c
+# DSI to connectionmanager.c
+
+The above is passed to DSI to connectionmanager.c
 
 C++ Side (connectionmanager.c), makes 5GHz regulatory decision from xml, calls DSI interface with boolean + int32 via method ID 70
 Managing mcc_countrycode.xml and parsing it to match GPS data with country code, 5GHz availability and channels
@@ -55,13 +63,15 @@ Managing mcc_countrycode.xml and parsing it to match GPS data with country code,
 
 Handling actual WLAN configuration and persistence storage
 
-# CarPlay specific 5GHz adaptation and wireless CP (Java layer + smartphone_integration.c)
+# CarPlay specific 5GHz adaptation 
+
+Wireless CP (Java layer + smartphone_integration.c)
 JSON Configuration (enable5GHzCountryAdaption=true), although I can't confirm it as I can't see json parsing in smartphone_integration.c...
 Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isAppleDIOWireless() = true (Adaptation bit 73,3) 
 
-# logs and persistence.sqlite#
+# logs and persistence.sqlite
 
-# Persistence.sqlite in partition ID: 6, Key: 2
+* Persistence.sqlite in partition ID: 6, Key: 2
 
 {
   "LatMCC": "234",
@@ -71,7 +81,7 @@ Checking 5F adaptation data  isAppleDIO() = true (Adaptation bit 51,0) and isApp
   "WLANAP5": { "Active": true, "Encryption": ... }
 }
 
-# Crahslog/java
+* Crahslog/java
 WLAN = 0
 NAV_SATELLITE_MAP = 0
 isWlanModuleActive false

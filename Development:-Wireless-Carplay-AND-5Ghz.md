@@ -4,7 +4,9 @@ The below explores logic that checks whether 5GHz subsystem can be enabled and s
 
 (Java layer + connectionmanager.c)
 
-Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). I am also assuming it checks the WLAN/WiFi adaptations.
+Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). 
+
+I am also assuming it checks the WLAN/WiFi adaptations.
   
     boolean defaultValue = false;
         if (this.adaptationData == null) {
@@ -17,8 +19,8 @@ Checking if 5F adaptation isWLAN5GHzAvailable() = true (Adaptation bit 67,5). I 
 
 GPS coordinates (in WGS84 ticks) are passed to TryMatchLocationData in DSI Location Utils interface
 The navigation database (navdb) processes the coordinates and returns location data including:
-country (full country name)
-countryAbbreviation (ISO country code like "DE", "US")
+* country (full country name)
+* countryAbbreviation (ISO country code like "DE", "US")
 
     Public class TryMatchLocationData {
         public int latitude;           // GPS latitude
@@ -28,11 +30,12 @@ countryAbbreviation (ISO country code like "DE", "US")
         // ... other address fields
     }
 
-so there is an option to intercept it or implement some sort of fakeTryMatchLocation in case navdb fails. 
+For those cars where 5GHz should be allowed but Navdb fails to provide countryu code, there is an option to intercept the above or implement some sort of fakeTryMatchLocation.
 
 # Navigation CCP Service
 
-The information is getting propagated system wide via Navigation CCP Service for various services (also radio, speech, border crossing etc) through registerForCountryChanges(NaviCCPCountryChangedListener)
+The information is getting propagated system wide via Navigation CCP Service for various services (also radio, speech, border crossing etc) through
+    registerForCountryChanges(NaviCCPCountryChangedListener)
 
 This service is the central hub for system-wide country code propagation, so perhaps instead of 1) we could choose to propagate fake country for specific services from there (or for all registred services...) 
 
@@ -41,7 +44,7 @@ This service is the central hub for system-wide country code propagation, so per
 boolean (5GHz allowed) + int32 (valid flag), transmits it to Java DSIWLANReplyService
 Then  DSIWLANReplyService uses updateFiveGHzAllowed(boolean, int) and propagates to multiple listeners.
 
-So there is also option to force updateFiveGHzAllowed to be always true. But that feels quite late in the process, and there is risks it will be out of sync with what's registered and propagated in stage 1) and 2) 
+Another option to force 5GHz support is to overwrite updateFiveGHzAllowed to be always true. But that feels quite late in the process, and there is risks it will be out of sync with what's registered and propagated in stage 1) and 2) 
 
 # DSI to connectionmanager.c
 
@@ -81,7 +84,7 @@ Checking 5F adaptation data
 
 # logs and persistence.sqlite
 
-* Persistence.sqlite in partition ID: 6, Key: 2
+* Persistence.sqlite in partition ID: 6, Key: 2 (example)
 
         {
           "LatMCC": "234",
@@ -91,7 +94,7 @@ Checking 5F adaptation data
           "WLANAP5": { "Active": true, "Encryption": ... }
         }
 
-* Crahslog/java
+* Crahslog/java (exaple)
     
     WLAN = 0
     NAV_SATELLITE_MAP = 0

@@ -18,13 +18,13 @@ The navigation database (navdb) processes the coordinates and returns location d
 country (full country name)
 countryAbbreviation (ISO country code like "DE", "US")
 
-Public class TryMatchLocationData {
-    public int latitude;           // GPS latitude
-    public int longitude;          // GPS longitude
-    public String country;         // Full country name (e.g., "United Kingdom")
-    public String countryAbbreviation; // Country code (e.g., "GB")
-    // ... other address fields
-}
+`Public class TryMatchLocationData {`
+    `public int latitude;           // GPS latitude`
+    `public int longitude;          // GPS longitude`
+    `public String country;         // Full country name (e.g., "United Kingdom")`
+    `public String countryAbbreviation; // Country code (e.g., "GB")`
+    `// ... other address fields`
+`}`
 
 so there is an option to intercept it or implement some sort of fakeTryMatchLocation in case navdb fails. 
 

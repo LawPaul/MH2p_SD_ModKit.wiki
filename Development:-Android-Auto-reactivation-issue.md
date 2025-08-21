@@ -34,7 +34,7 @@ One hypothesis is that MH2p only reactivates a device (whether new or previously
 # Firmware investigation
 The possible issue could be that the system is checking previous device validity instead of physical connection state. Even if iPhone is disconnected the device ID is not INVALID. If I got this code right (and it is the code that actually does what I think it's doing) it should check for device NOT_ATTACHED instead.
 
-1. AutomaticDeviceActivator.readyForActivation() Logic:
+1. AutomaticDeviceActivator.readyForActivation() logic
 
 P2498 & P9829 (Working):
 
@@ -52,7 +52,7 @@ P2498 & P9829 (Working):
         }
     }
 
-2. DeviceManager.requestActivation() Logic:
+2. DeviceManager.requestActivation() logic
 
 P2498 & P9829 (Working):
 
@@ -68,7 +68,7 @@ P2834 & P2865 (Broken):
         // Skips deactivation - problematic for state cleanup
     }
 
-3. TMDeviceControl.changeConnectionState() Validation:
+3. TMDeviceControl.changeConnectionState() validation
 
 P2498 & P9829 (Working):
 
@@ -90,14 +90,14 @@ P2834 & P2865 (Broken):
         this.deviceControlToDeviceManager.notifyAboutChange(this.tmDevice, reason);
     }
 
-# Summary of root cause hypothesis:
+# Summary of root cause hypothesis
 The Android Auto USB reconnection can be caused by multiple compound issues introduced in later firmwares:
 
     AutomaticDeviceActivator bug - devices that should be deactivated weren't being deactivated
     DeviceManager conditional logic - incomplete state cleanup during device switching
     TMDeviceControl extra validation - race condition with disclaimer state loading
  
-# Possible fixes:
+# Possible fixes
 
 Fix 1:  AutomaticDeviceActivator.java - Remove Logical Bug in Device Activation Logic
 

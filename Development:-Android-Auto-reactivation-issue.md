@@ -34,15 +34,71 @@ One hypothesis is that MH2p only reactivates a device (whether new or previously
 # Firmware investigation
 The possible issue could be that the system is checking previous device validity instead of physical connection state. Even if iPhone is disconnected the device ID is not INVALID. If I got this code right (and it is the code that actually does what I think it's doing) it should check for device NOT_ATTACHED instead.
 
-Root Cause hypothesis:
+1. AutomaticDeviceActivator.readyForActivation() Logic:**
+
+P2498 & P9829 (Working):
+
+    } else {
+        // Always deactivates when device can't be activated
+        AutomaticDeviceActivator.this.deviceManager.control(deviceToBeActivated).deactivateDevice();
+    }
+
+*P2834 & P2865 (Broken):*
+
+    } else {
+        // BUG: deviceToBeActivated.equals(deviceToBeActivated) is always TRUE
+        if (!deviceToBeActivated.equals(deviceToBeActivated)) {
+            AutomaticDeviceActivator.this.deviceManager.control(deviceToBeActivated).deactivateDevice();
+        }
+    }
+
+2. DeviceManager.requestActivation() Logic:
+
+P2498 & P9829 (Working):
+
+    `this.runningActivationRequest = deviceToBeActivated;
+    DeviceManager.this.control(DeviceManager.this.currentActiveDevice).deactivationConfirmed();
+    // Always calls deactivation - ensures clean state`
+
+P2834 & P2865 (Broken):
+
+    if (!deviceToBeActivated.getTmDevice().equals(DeviceManager.this.currentActiveDevice)) {
+        DeviceManager.this.control(DeviceManager.this.currentActiveDevice).deactivationConfirmed();
+    } else {
+        // Skips deactivation - problematic for state cleanup
+    }
+
+3. TMDeviceControl.changeConnectionState() Validation:
+
+P2498 & P9829 (Working):
+
+    if (wasChanged) {
+        this.deviceControlToDeviceManager.notifyAboutChange(this.tmDevice, reason);
+    }
+    // No extra disclaimer validation during state changes`
+
+P2834 & P2865 (Broken):
+
+    if (wasChanged) {
+        if (newState.is(TMDevice.ConnectionState.ACTIVE)) {
+            boolean accepted = this.tmDevice.userAcceptState().is(TMDevice.UserAcceptState.DISCLAIMER_ACCEPTED);
+            this.tmDevice.setSelected(accepted);
+            if (!accepted) {
+                this.deactivateDevice(); // Can cause race conditions
+            }
+    }
+        this.deviceControlToDeviceManager.notifyAboutChange(this.tmDevice, reason);
+    }
+
+
+
+Summary of root cause hypothesis:
 The Android Auto USB reconnection can be caused by multiple compound issues introduced in later firmwares:
 
     AutomaticDeviceActivator bug - devices that should be deactivated weren't being deactivated
     DeviceManager conditional logic - incomplete state cleanup during device switching
     TMDeviceControl extra validation - race condition with disclaimer state loading
-    Over-aggressive activation condition - bypassed normal validation
-
-
+ 
 Based on analysis of several firmwares there are some possible fixes:
 
 Fix 1:  AutomaticDeviceActivator.java - Remove Logical Bug in Device Activation Logic

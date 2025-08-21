@@ -90,16 +90,14 @@ P2834 & P2865 (Broken):
         this.deviceControlToDeviceManager.notifyAboutChange(this.tmDevice, reason);
     }
 
-
-
-Summary of root cause hypothesis:
+# Summary of root cause hypothesis:
 The Android Auto USB reconnection can be caused by multiple compound issues introduced in later firmwares:
 
     AutomaticDeviceActivator bug - devices that should be deactivated weren't being deactivated
     DeviceManager conditional logic - incomplete state cleanup during device switching
     TMDeviceControl extra validation - race condition with disclaimer state loading
  
-Based on analysis of several firmwares there are some possible fixes:
+# Possible fixes:
 
 Fix 1:  AutomaticDeviceActivator.java - Remove Logical Bug in Device Activation Logic
 

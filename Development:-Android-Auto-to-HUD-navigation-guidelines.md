@@ -28,7 +28,7 @@ From DSIAndroidAuto2 interface, we can access:
     public static final int NAVIGATIONTURNEVENT_ROUNDABOUT_EXIT = 12;
     public static final int NAVIGATIONTURNEVENT_DESTINATION = 19;
     
-# Data Conversion Implementation
+# Example data conversion implementation
 Converting Android Auto events to HUD-compatible data could be done as follows:
 
     private void convertAndSendToHUD(String road, int turnSide, int event, int turnAngle, int turnNumber) {
@@ -90,7 +90,7 @@ Converting Android Auto events to HUD-compatible data could be done as follows:
         }
     }
 
-# Integration logic
+# Possbile integration logic
 
 Creating DSI Listener → Implementing DSIAndroidAuto2ListenerSafe
 

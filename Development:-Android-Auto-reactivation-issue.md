@@ -34,7 +34,7 @@ One hypothesis is that MH2p only reactivates a device (whether new or previously
 # Firmware investigation
 The possible issue could be that the system is checking previous device validity instead of physical connection state. Even if iPhone is disconnected the device ID is not INVALID. If I got this code right (and it is the code that actually does what I think it's doing) it should check for device NOT_ATTACHED instead.
 
-1. AutomaticDeviceActivator.readyForActivation() Logic:**
+1. AutomaticDeviceActivator.readyForActivation() Logic:
 
 P2498 & P9829 (Working):
 

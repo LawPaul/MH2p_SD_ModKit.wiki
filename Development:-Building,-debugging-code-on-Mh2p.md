@@ -23,8 +23,8 @@ If you want full system messages, connect a terminal to the MH2p UART. You’ll 
 
 For DSI events over the telnet port, edit 
 `/mnt/app/eso/hmi/traceConfig.properties` 
-and add the ##telnet## to 
-`use.appender=client,**telnet**`
+and add the **telnet **to 
+`use.appender=client,*elnet`
 
 Unless you want to mess with `pfctl` change port to one of the open ones: 
 `appender.telnet.port=16001`

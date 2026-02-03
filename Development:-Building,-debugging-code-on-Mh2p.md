@@ -1,7 +1,7 @@
 # 1. Java tooling
 Modern decompilers output java that often won’t compile back to 1.4 or will reference methods missing on MH2p. It’s worth getting ##j2sdk1.4.2_01## to avoid surprises.
 
-`javac -source 1.4 -target 1.4 -classpath `\path\to\lsd\classes`
+`javac -source 1.4 -target 1.4 -classpath \path\to\lsd\classes`
 
 # 2. Risk of in-car testing
 When you hit a critical exception that crashes a core component; RCC (the secondary CPU) will repeatedly reset MMX (main SoC).
